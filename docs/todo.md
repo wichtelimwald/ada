@@ -115,6 +115,19 @@ Implementation note: the baseline uses TOML `+++` front matter so it can be pars
 - [ ] Add Dependabot configuration only after package ecosystems actually exist.
 - [ ] Revisit ProjectAtlas vs Graphify only when repository size/complexity justifies repository indexing.
 
+## Deferred capability and verification candidates
+
+These are evaluation leads only, not selected dependencies or additional MVP
+packages. The roadmap and existing architecture/security gates stay unchanged.
+
+- [ ] **POST-20 — local speech I/O:** evaluate [Voicebox](https://github.com/jamiepine/voicebox) alongside native/local STT and TTS engines when speech is scheduled. Separate speech recognition, synthesis and optional voice profiles from the desktop studio itself; evaluate target-platform latency, model size/resource use, language quality, interruption/listening UX, bystander privacy, local processing, model-weight and software licenses, and distribution. Use synthetic or explicitly consented voice material. No voice impersonation or voice-based authorization; voice output cannot confer authority.
+- [ ] **P2 Hands/Eyes — computer and web interaction:** when a concrete post-MVP use case warrants it, compare [Freefall](https://github.com/walidboulanouar/freefall) (voice/screen interaction reference), [Browser Use](https://github.com/browser-use/browser-use) (browser automation) and native/direct provider APIs; consider [Firecrawl](https://github.com/firecrawl/firecrawl) for read-only extraction of authorized web sources only if simpler HTTP/parsing is insufficient. Prefer narrow typed actions and direct APIs; do not make a screen/voice agent or crawler a privileged runtime. Verify exact versions, local vs remote paths, telemetry/egress, provenance/license, credentials/session access, prompt-injection isolation, least privilege and AdaGuard enforcement. Separate untrusted retrieved content from authenticated instructions; independently verify action outcomes and reject unauthorized reads/writes. No live accounts or data during evaluation. No change to the calendar/email-first MVP.
+- [ ] **Development verification — test effectiveness:** where security-critical tests or durable-action tests leave a concrete coverage concern, deliberately introduce a few harmless faults in disposable synthetic fixtures (e.g. allow instead of deny, wrong actor/audience, duplicated effect or false success after unknown outcome). Check whether existing validation rejects them, with positive controls; report surviving faults and strengthen the smallest relevant regression. Start with existing Python tests and fault injection, not a new mutation framework or CI requirement. [Stryker](https://stryker-mutator.io/) is method inspiration, not a Python dependency. This does not replace existing security gates or independent review.
+
+Any third-party trial, execution, installation, external transfer or adoption
+requires a separate authorized, evidence-based evaluation and the applicable
+license/security/privacy review. No real data, account access or telemetry.
+
 ## Manual repository setup
 
 See `docs/manual-setup.md`.
